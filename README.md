@@ -1,21 +1,48 @@
-# coder-mode (repositorio privado · `0.1.0-dev.8`)
+# coder-mode
 
-> **Versión de desarrollo (`0.1.0-dev.8`, no promocionada).** Este repositorio mantiene únicamente la fuente editorial y los scripts de ensamblado/verificación; el paquete distribuible (`dist/` y el ZIP versionado) se genera desde esta fuente y se entrega como artefacto de release separado.
+A lightweight, human-directed workflow for AI-assisted software development.
 
-## Estructura del repositorio
+## Why coder-mode?
 
-- `source/` — fuente editorial única (`VERSION`, `README.md` distribuible, `docs/`, `scripts/preflight-install.mjs`, `skills/`).
-- `scripts/build-dist.mjs` — genera `dist/coder-mode-<VERSION>/` con `MANIFEST.sha256` y `MANIFEST.sha256.sha256`.
-- `scripts/verify-dist.mjs` — valida integridad, paridad `source/` ↔ `dist/`, YAML estricto, enlaces y portabilidad.
-- `.gitignore` — excluye `dist/`, archivos `.zip`/`.sha256`, `node_modules/`, `.env*` y archivos temporales de sistema.
+AI agents can write code quickly. The harder problem is choosing the right next step, keeping software easy to change, and establishing whether a proposed solution actually works.
 
-## Construcción y verificación local (Node.js `>=22.20.0`)
+coder-mode is an experimental set of portable agent skills designed to help developers reason about these decisions without replacing human judgment or imposing a fixed development methodology.
 
-```powershell
-node scripts/build-dist.mjs
-node scripts/verify-dist.mjs
-```
+## What's included
 
-## Uso del artefacto distribuido
+| Skill | Purpose |
+|---|---|
+| `coder-mode` | Understand the problem and recommend the most practical next step. |
+| `etc-audit` | Evaluate whether the design is easy to change and maintain. |
+| `jit-sparring` | Challenge assumptions and scope before committing to a solution. |
+| `diff-challenge` | Compare changes against their intended outcome and available evidence. |
 
-Para la primera instalación local desde el artefacto extraído o release ZIP (`skills@1.12.2`, Codex y Antigravity en `.agents/skills/`), sigue exactamente las instrucciones de [source/README.md](source/README.md) y [source/docs/operational-guide.md](source/docs/operational-guide.md) (`Set-Location -LiteralPath`, `scripts/preflight-install.mjs --project` y `skills add ... --project --skill "*" -a antigravity -a codex --no-config`).
+The skills can be used independently. The project defines the workflow, roles, and tools; coder-mode does not define them for the project.
+
+## Design principles
+
+- Human judgment and explicit authority.
+- Easier to Change (ETC), orthogonality, and simplicity.
+- Just-in-time decisions instead of speculative complexity.
+- Evidence-first verification, with independent review when appropriate.
+
+## Getting started
+
+The current development release supports initial, project-local installation in Codex and Antigravity. Follow the [installation guide](source/README.md) and [operational guide](source/docs/operational-guide.md) before invoking the skills.
+
+## Build and verify
+
+Requires Node.js >= 22.20.0.
+
+    node scripts/build-dist.mjs
+    node scripts/verify-dist.mjs
+
+The distribution is generated from `source/` and includes an integrity manifest. Versioned packages are available through GitHub Releases.
+
+## Status
+
+`0.1.0-dev.8` is a development prerelease. Initial project-local installation has been tested. General behavioral effectiveness, global installation, upgrades, and removal are not established by this release.
+
+## References
+
+The operational knowledge base includes attributed references to public research and agent workflow practices in `source/docs/research/`.
