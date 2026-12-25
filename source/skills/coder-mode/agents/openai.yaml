@@ -1,0 +1,5 @@
+interface:
+  display_name: "Coder Mode"
+  short_description: "Pragmatic engineering orientation, role boundaries, and selective skill guidance"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diff Challenge"
+  short_description: "Adversarial read-only diff pre-review for material defects and false confidence"
+policy:
+  allow_implicit_invocation: false

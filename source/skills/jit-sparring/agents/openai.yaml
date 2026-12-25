@@ -1,0 +1,5 @@
+interface:
+  display_name: "JIT Sparring"
+  short_description: "Pragmatic sparring partner to stress-test a plan or approach before coding"
+policy:
+  allow_implicit_invocation: false

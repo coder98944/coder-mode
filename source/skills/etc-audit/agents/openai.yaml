@@ -1,0 +1,5 @@
+interface:
+  display_name: "ETC Audit"
+  short_description: "Read-only audit for DRY, Orthogonality, and ETC viability"
+policy:
+  allow_implicit_invocation: false
